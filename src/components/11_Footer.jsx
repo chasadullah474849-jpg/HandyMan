@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 // Uploaded Assets for Footer Section
 import logoIcon from '../assets/image 12.png';
@@ -43,10 +43,175 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem('site_lang') || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+
+  // Load Google Translate script once (runs invisibly behind our custom dropdown)
+  useEffect(() => {
+    window.googleTranslateElementInit = () => {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: 'en',
+            includedLanguages: 'en,ar',
+            autoDisplay: false,
+          },
+          'google_translate_element'
+        );
+      }
+    };
+
+    if (!document.getElementById('google-translate-script')) {
+      const script = document.createElement('script');
+      script.id = 'google-translate-script';
+      script.src =
+        'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+  // Keep layout LTR locked so images, underlines & grids never shift on Arabic switch
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', 'ltr');
+    try {
+      localStorage.setItem('site_lang', lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
+
+  // Trigger full-page translation via Google Translate cookie + select element
+  const handleLanguageChange = (e) => {
+    const newLang = e.target.value;
+    setLang(newLang);
+
+    // Update Google Translate cookie so reload also keeps selected language
+    const cookieVal = newLang === 'en' ? '/en/en' : `/en/${newLang}`;
+    document.cookie = `googtrans=${cookieVal}; path=/;`;
+    document.cookie = `googtrans=${cookieVal}; path=/; domain=${window.location.hostname};`;
+
+    const gtSelect = document.querySelector('.goog-te-combo');
+    if (gtSelect) {
+      gtSelect.value = newLang;
+      gtSelect.dispatchEvent(new Event('change'));
+    } else if (newLang !== 'en') {
+      // Fallback if script just loaded
+      window.location.reload();
+    }
+  };
+
   return (
     <footer className="footer-section figma-footer-typo">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+        /* Hide Google Translate default top banner, floating logo & tooltips completely */
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-gadget-icon,
+        .goog-te-gadget-simple,
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-tooltip:hover,
+        .VIpgJd-ZVi9od-ORHb-OEVmcd,
+        .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+        .VIpgJd-ZVi9od-aZ2wEe-OiiCO {
+          display: none !important;
+          visibility: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+        }
+        body {
+          top: 0 !important;
+          position: static !important;
+        }
+        #google_translate_element {
+          display: none !important;
+        }
+
+        /* Original curved purple underline — exact natural arch, width & height like USA reference */
+        .highlight-underline-wrap {
+          position: relative !important;
+          display: inline-block !important;
+          z-index: 1 !important;
+        }
+
+        .accent-underline-img,
+        .gallery-underline-img,
+        .app-underline-img {
+          position: absolute !important;
+          left: -2% !important;
+          right: auto !important;
+          bottom: -14px !important;
+          width: 112% !important;
+          max-width: none !important;
+          height: auto !important;
+          object-fit: contain !important;
+          margin: 0 !important;
+          pointer-events: none !important;
+          user-select: none !important;
+          z-index: -1 !important;
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+
+        /* Arabic Fix: Keep underline curved & cleanly below tall Arabic letters */
+        html[lang="ar"] .accent-underline-img,
+        html[lang="ar"] .gallery-underline-img,
+        html[lang="ar"] .app-underline-img,
+        html.translated-rtl .accent-underline-img,
+        html.translated-rtl .gallery-underline-img,
+        html.translated-rtl .app-underline-img {
+          bottom: -16px !important;
+          width: 100% !important;
+          left: 0 !important;
+          height: auto !important;
+          object-fit: contain !important;
+        }
+
+        /* Arabic Fix: Hero Section Heading & Spacing */
+        html[lang="ar"] .hero-title,
+        html[lang="ar"] h1 {
+          line-height: 1.45 !important;
+        }
+
+        /* Arabic Fix: Force "Service Areas" (UAE & USA) heading strictly onto 2 lines only */
+        html[lang="ar"] h2,
+        html.translated-rtl h2 {
+          font-size: clamp(20px, 2vw, 26px) !important;
+          line-height: 1.45 !important;
+        }
+
+        html[lang="ar"] h2 .highlight-underline-wrap,
+        html.translated-rtl h2 .highlight-underline-wrap {
+          display: inline-block !important;
+          white-space: nowrap !important;
+          font-size: clamp(19px, 1.9vw, 24px) !important;
+          margin-top: 2px !important;
+        }
+
+        /* Prevent Google Translate font tags from breaking inline layout or spacing */
+        font {
+          vertical-align: baseline !important;
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+
+        /* Keep icons, avatars, sliders & background waves strictly locked */
+        img,
+        .ba-split-container,
+        .gallery-wave-top,
+        .gallery-wave-bottom,
+        .avatar-stack {
+          direction: ltr !important;
+        }
 
         .figma-footer-typo {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -140,6 +305,41 @@ export default function Footer() {
           font-weight: 400;
         }
 
+        /* Social Icons — Remove extra outer white circle */
+        .figma-footer-typo .social-links {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: 18px;
+        }
+
+        .figma-footer-typo .social-icon-btn {
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        .figma-footer-typo .social-icon-btn:hover {
+          transform: translateY(-2px);
+          opacity: 0.9;
+        }
+
+        .figma-footer-typo .social-icon-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          border-radius: 50%;
+        }
+
         /* Language Selector & Legal Links */
         .figma-footer-typo .lang-select select {
           font-family: 'Inter', sans-serif !important;
@@ -147,6 +347,7 @@ export default function Footer() {
           font-weight: 600 !important;
           letter-spacing: -0.01em;
           color: #16112a !important;
+          cursor: pointer;
         }
 
         .figma-footer-typo .legal-links a {
@@ -201,8 +402,16 @@ export default function Footer() {
           .figma-footer-typo .copyright {
             font-size: 12.5px !important;
           }
+          html[lang="ar"] h2 .highlight-underline-wrap,
+          html.translated-rtl h2 .highlight-underline-wrap {
+            white-space: normal !important;
+            font-size: 19px !important;
+          }
         }
       `}</style>
+
+      {/* Hidden Google Translate Mount */}
+      <div id="google_translate_element" aria-hidden="true" />
 
       <div className="container">
         <div className="footer-grid">
@@ -344,7 +553,12 @@ export default function Footer() {
               <line x1="2" y1="12" x2="22" y2="12" />
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             </svg>
-            <select defaultValue="en" aria-label="Select Language">
+            <select
+              value={lang}
+              onChange={handleLanguageChange}
+              aria-label="Select Language"
+              className="notranslate"
+            >
               <option value="en">English</option>
               <option value="ar">العربية</option>
             </select>
