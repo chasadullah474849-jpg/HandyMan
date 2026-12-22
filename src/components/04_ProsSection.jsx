@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 // Pro Portraits (all .png format)
 import img16 from '../assets/image 16.png';
@@ -152,11 +152,88 @@ const prosData = [
 
 export default function ProsSection() {
   const [activeTab, setActiveTab] = useState('All Pros');
+  const gridRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const pauseTimerRef = useRef(null);
 
   const filtered =
     activeTab === 'All Pros'
       ? prosData
       : prosData.filter((pro) => pro.category.includes(activeTab));
+
+  const getScrollStep = (el) => {
+    const firstCard = el.querySelector('.pro-card');
+    const gap = parseFloat(getComputedStyle(el).gap) || 14;
+    return firstCard ? firstCard.offsetWidth + gap : 280;
+  };
+
+  // Manual scroll for Prev / Next buttons
+  const handleManualScroll = (direction) => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    // Pause auto-scroll temporarily after button click
+    isPausedRef.current = true;
+    if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+    pauseTimerRef.current = setTimeout(() => {
+      isPausedRef.current = false;
+    }, 3000);
+
+    const step = getScrollStep(el);
+    const maxScroll = el.scrollWidth - el.clientWidth;
+
+    if (direction === 'next') {
+      if (el.scrollLeft >= maxScroll - 8) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (el.scrollLeft <= 8) {
+        el.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  };
+
+  // Auto-scroll carousel on tablet & mobile (<= 1024px)
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    // Reset scroll position when tab changes
+    el.scrollLeft = 0;
+
+    let intervalId;
+    const startAutoScroll = () => {
+      if (intervalId) clearInterval(intervalId);
+
+      intervalId = setInterval(() => {
+        if (!el || isPausedRef.current) return;
+        if (window.innerWidth > 1024) return;
+        if (el.scrollWidth <= el.clientWidth + 4) return;
+
+        const step = getScrollStep(el);
+        const maxScroll = el.scrollWidth - el.clientWidth;
+
+        if (el.scrollLeft >= maxScroll - 8) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          el.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      }, 2800);
+    };
+
+    startAutoScroll();
+    window.addEventListener('resize', startAutoScroll);
+
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+      if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+      window.removeEventListener('resize', startAutoScroll);
+    };
+  }, [activeTab]);
 
   return (
     <section id="pros" className="pros-section figma-pros-typo">
@@ -287,7 +364,7 @@ export default function ProsSection() {
           flex-shrink: 0;
         }
 
-        /* Responsive Pros Grid */
+        /* Desktop Pros Grid: 3 Columns */
         .figma-pros-typo .pros-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -495,15 +572,71 @@ export default function ProsSection() {
           padding: 10px 16px;
         }
 
-        /* Tablet (<= 1024px): 2 Columns */
+        /* Carousel Navigation Buttons (Hidden on Desktop) */
+        .figma-pros-typo .pros-carousel-controls {
+          display: none;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-top: 16px;
+        }
+
+        .figma-pros-typo .carousel-nav-btn {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          border: 1px solid #e6ddff;
+          background: #ffffff;
+          color: #6b46f6;
+          font-size: 22px;
+          line-height: 1;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(107, 70, 246, 0.08);
+          transition: all 0.2s ease;
+        }
+
+        .figma-pros-typo .carousel-nav-btn:hover,
+        .figma-pros-typo .carousel-nav-btn:active {
+          background: #6b46f6;
+          border-color: #6b46f6;
+          color: #ffffff;
+          transform: scale(1.06);
+        }
+
+        /* Tablet (<= 1024px): Horizontal Auto-Scrolling Carousel + Prev/Next Buttons */
         @media (max-width: 1024px) {
           .figma-pros-typo .pros-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             gap: 16px;
+            padding: 4px 2px 8px;
+          }
+
+          .figma-pros-typo .pros-grid::-webkit-scrollbar {
+            display: none;
+          }
+
+          .figma-pros-typo .pro-card {
+            flex: 0 0 calc(50% - 8px);
+            min-width: 280px;
+            scroll-snap-align: start;
+          }
+
+          .figma-pros-typo .pros-carousel-controls {
+            display: flex;
           }
         }
 
-        /* Mobile (<= 640px, down to 320px): 1 Column + Clean Scrollable Tabs */
+        /* Mobile (<= 640px, down to 320px): Smooth Single-Card Auto-Scroll + Clean Scrollable Tabs */
         @media (max-width: 640px) {
           .figma-pros-typo .container {
             padding-left: 16px;
@@ -546,13 +679,16 @@ export default function ProsSection() {
           }
 
           .figma-pros-typo .pros-grid {
-            grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 12px;
           }
 
           .figma-pros-typo .pro-card {
+            flex: 0 0 88%;
+            min-width: 250px;
+            max-width: 320px;
             padding: 14px;
             border-radius: 16px;
+            scroll-snap-align: start;
           }
 
           .figma-pros-typo .pro-img-wrap {
@@ -573,6 +709,11 @@ export default function ProsSection() {
 
         /* Extra Small Phones (<= 360px) */
         @media (max-width: 360px) {
+          .figma-pros-typo .pro-card {
+            flex: 0 0 92%;
+            min-width: 240px;
+          }
+
           .figma-pros-typo .pro-top {
             gap: 10px;
           }
@@ -621,8 +762,17 @@ export default function ProsSection() {
           ))}
         </div>
 
-        {/* Responsive Pros Grid */}
-        <div className="pros-grid">
+        {/* Responsive Pros Grid (Auto-Scrolling Carousel on Tablet & Mobile) */}
+        <div
+          ref={gridRef}
+          className="pros-grid"
+          onMouseEnter={() => { isPausedRef.current = true; }}
+          onMouseLeave={() => { isPausedRef.current = false; }}
+          onTouchStart={() => { isPausedRef.current = true; }}
+          onTouchEnd={() => {
+            setTimeout(() => { isPausedRef.current = false; }, 1200);
+          }}
+        >
           {filtered.map((pro, idx) => (
             <div key={idx} className="pro-card hover-lift">
               <div className="pro-top">
@@ -675,6 +825,26 @@ export default function ProsSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Prev / Next Navigation Buttons (Tablet & Mobile only) */}
+        <div className="pros-carousel-controls" aria-label="Carousel navigation">
+          <button
+            type="button"
+            className="carousel-nav-btn"
+            onClick={() => handleManualScroll('prev')}
+            aria-label="Previous pro"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="carousel-nav-btn"
+            onClick={() => handleManualScroll('next')}
+            aria-label="Next pro"
+          >
+            ›
+          </button>
         </div>
       </div>
     </section>

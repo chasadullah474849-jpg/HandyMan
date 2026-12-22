@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import './index.css';
 import { initAnimations } from './animations';
 import Preloader from './components/Preloader';
+import ResponsiveLeftAlign from './components/ResponsiveLeftAlign';
 
 import HeroSection from './components/01_HeroSection';
 import ServiceCategories from './components/02_ServiceCategories';
@@ -24,6 +25,7 @@ export default function App() {
   return (
     <>
       <Preloader duration={1200} />
+      <ResponsiveLeftAlign />
       <HeroSection />
       <ServiceCategories />
       <HowItWorks />

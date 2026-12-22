@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 // Work Gallery Project Photos (strictly .png format)
 import kitchenSinkImg from '../assets/Project photo — Kitchen Sink Replacement.png';
@@ -205,6 +205,9 @@ function DraggableSliderCard({ work }) {
 
 export default function WorkGallery() {
   const [activeTab, setActiveTab] = useState('All Work');
+  const gridRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const pauseTimerRef = useRef(null);
 
   const filteredWorks =
     activeTab === 'All Work'
@@ -212,6 +215,80 @@ export default function WorkGallery() {
       : worksData.filter(
           (work) => work.category === activeTab || work.tag === activeTab
         );
+
+  const getScrollStep = (el) => {
+    const firstCard = el.querySelector('.gallery-card');
+    const gap = parseFloat(getComputedStyle(el).gap) || 14;
+    return firstCard ? firstCard.offsetWidth + gap : 280;
+  };
+
+  // Manual scroll for Prev / Next buttons
+  const handleManualScroll = (direction) => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    // Pause auto-scroll temporarily after button click
+    isPausedRef.current = true;
+    if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+    pauseTimerRef.current = setTimeout(() => {
+      isPausedRef.current = false;
+    }, 3000);
+
+    const step = getScrollStep(el);
+    const maxScroll = el.scrollWidth - el.clientWidth;
+
+    if (direction === 'next') {
+      if (el.scrollLeft >= maxScroll - 8) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (el.scrollLeft <= 8) {
+        el.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  };
+
+  // Auto-scroll carousel on tablet & mobile (<= 1024px)
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    // Reset scroll position when tab changes
+    el.scrollLeft = 0;
+
+    let intervalId;
+    const startAutoScroll = () => {
+      if (intervalId) clearInterval(intervalId);
+
+      intervalId = setInterval(() => {
+        if (!el || isPausedRef.current) return;
+        if (window.innerWidth > 1024) return;
+        if (el.scrollWidth <= el.clientWidth + 4) return;
+
+        const step = getScrollStep(el);
+        const maxScroll = el.scrollWidth - el.clientWidth;
+
+        if (el.scrollLeft >= maxScroll - 8) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          el.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      }, 2800);
+    };
+
+    startAutoScroll();
+    window.addEventListener('resize', startAutoScroll);
+
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+      if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+      window.removeEventListener('resize', startAutoScroll);
+    };
+  }, [activeTab]);
 
   return (
     <section id="work-gallery" className="gallery-section figma-gallery-typo">
@@ -392,7 +469,7 @@ export default function WorkGallery() {
           flex-shrink: 0;
         }
 
-        /* Responsive Gallery Grid: 4 Columns on Desktop */
+        /* Desktop Gallery Grid: 4 Columns */
         .figma-gallery-typo .gallery-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -478,6 +555,40 @@ export default function WorkGallery() {
           object-fit: contain;
         }
 
+        /* Carousel Navigation Buttons (Hidden on Desktop) */
+        .figma-gallery-typo .gallery-carousel-controls {
+          display: none;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-top: 18px;
+        }
+
+        .figma-gallery-typo .carousel-nav-btn {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          border: 1px solid #e6ddff;
+          background: #ffffff;
+          color: #6b46f6;
+          font-size: 22px;
+          line-height: 1;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(107, 70, 246, 0.08);
+          transition: all 0.2s ease;
+        }
+
+        .figma-gallery-typo .carousel-nav-btn:hover,
+        .figma-gallery-typo .carousel-nav-btn:active {
+          background: #6b46f6;
+          border-color: #6b46f6;
+          color: #ffffff;
+          transform: scale(1.06);
+        }
+
         /* View More Button */
         .figma-gallery-typo .center-btn {
           text-align: center;
@@ -551,23 +662,37 @@ export default function WorkGallery() {
           z-index: 5;
         }
 
-        /* Small Desktop / Tablet Landscape (<= 1100px): 3 Columns */
-        @media (max-width: 1100px) {
+        /* Tablet (<= 1024px): Horizontal Auto-Scrolling Carousel + Prev/Next Buttons */
+        @media (max-width: 1024px) {
           .figma-gallery-typo .gallery-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-          }
-        }
-
-        /* Tablet Portrait (<= 820px): 2 Columns */
-        @media (max-width: 820px) {
-          .figma-gallery-typo .gallery-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             gap: 16px;
+            padding: 4px 2px 8px;
+          }
+
+          .figma-gallery-typo .gallery-grid::-webkit-scrollbar {
+            display: none;
+          }
+
+          .figma-gallery-typo .gallery-card {
+            flex: 0 0 calc(50% - 8px);
+            min-width: 260px;
+            scroll-snap-align: start;
+          }
+
+          .figma-gallery-typo .gallery-carousel-controls {
+            display: flex;
           }
         }
 
-        /* Mobile (<= 640px, down to 320px): 1 Column + Clean Scrollable Tabs */
+        /* Mobile (<= 640px, down to 320px): Smooth Single-Card Auto-Scroll + Clean Scrollable Tabs */
         @media (max-width: 640px) {
           .figma-gallery-typo .container {
             padding-left: 16px;
@@ -619,8 +744,14 @@ export default function WorkGallery() {
           }
 
           .figma-gallery-typo .gallery-grid {
-            grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 12px;
+          }
+
+          .figma-gallery-typo .gallery-card {
+            flex: 0 0 88%;
+            min-width: 245px;
+            max-width: 310px;
+            scroll-snap-align: start;
           }
 
           .figma-gallery-typo .gallery-card-body {
@@ -637,12 +768,20 @@ export default function WorkGallery() {
           }
 
           .figma-gallery-typo .center-btn {
-            margin-top: 26px;
+            margin-top: 24px;
           }
 
           .figma-gallery-typo .gallery-more-btn {
             width: 100%;
             max-width: 280px;
+          }
+        }
+
+        /* Extra Small Phones (<= 360px) */
+        @media (max-width: 360px) {
+          .figma-gallery-typo .gallery-card {
+            flex: 0 0 92%;
+            min-width: 235px;
           }
         }
       `}</style>
@@ -687,11 +826,40 @@ export default function WorkGallery() {
           ))}
         </div>
 
-        {/* Responsive Gallery Grid */}
-        <div className="gallery-grid">
+        {/* Responsive Gallery Grid (Auto-Scrolling Carousel on Tablet & Mobile) */}
+        <div
+          ref={gridRef}
+          className="gallery-grid"
+          onMouseEnter={() => { isPausedRef.current = true; }}
+          onMouseLeave={() => { isPausedRef.current = false; }}
+          onTouchStart={() => { isPausedRef.current = true; }}
+          onTouchEnd={() => {
+            setTimeout(() => { isPausedRef.current = false; }, 1200);
+          }}
+        >
           {filteredWorks.map((work, idx) => (
             <DraggableSliderCard key={idx} work={work} />
           ))}
+        </div>
+
+        {/* Prev / Next Navigation Buttons (Tablet & Mobile only) */}
+        <div className="gallery-carousel-controls" aria-label="Gallery carousel navigation">
+          <button
+            type="button"
+            className="carousel-nav-btn"
+            onClick={() => handleManualScroll('prev')}
+            aria-label="Previous work"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="carousel-nav-btn"
+            onClick={() => handleManualScroll('next')}
+            aria-label="Next work"
+          >
+            ›
+          </button>
         </div>
 
         {/* Bottom CTA Button */}
