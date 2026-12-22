@@ -7,7 +7,7 @@ import waqas2 from '../assets/Muhammad Waqas portrait (1).png';
 import djaafar1 from '../assets/Djaafar yaiche portrait.png';
 import img20 from '../assets/image 20.png';
 
-// Uploaded UI Icons (clean .png names without (1))
+// Uploaded UI Icons
 import gridIcon from '../assets/grid icon.png';
 import tapIcon from '../assets/tap icon.png';
 import boltIcon from '../assets/bolt icon.png';
@@ -165,6 +165,23 @@ export default function ProsSection() {
 
         .figma-pros-typo {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          width: 100%;
+          overflow-x: hidden;
+          box-sizing: border-box;
+        }
+
+        .figma-pros-typo *,
+        .figma-pros-typo *::before,
+        .figma-pros-typo *::after {
+          box-sizing: border-box;
+        }
+
+        .figma-pros-typo .container {
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding-left: 24px;
+          padding-right: 24px;
         }
 
         .figma-pros-typo .section-header {
@@ -188,11 +205,17 @@ export default function ProsSection() {
           border-radius: 999px;
         }
 
+        .figma-pros-typo .pros-badge-img {
+          width: 15px;
+          height: 15px;
+          object-fit: contain;
+        }
+
         /* Main Section Heading */
         .figma-pros-typo .section-header h2 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 800 !important;
-          font-size: clamp(28px, 3.2vw, 42px) !important;
+          font-size: clamp(26px, 3.2vw, 42px) !important;
           line-height: 1.18 !important;
           letter-spacing: -0.03em !important;
           color: #16112a !important;
@@ -208,7 +231,7 @@ export default function ProsSection() {
         .figma-pros-typo .section-subtitle {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
-          font-size: clamp(14.5px, 1.1vw, 16px) !important;
+          font-size: clamp(14px, 1.1vw, 16px) !important;
           line-height: 1.6 !important;
           letter-spacing: -0.005em;
           color: #5a5373 !important;
@@ -217,19 +240,119 @@ export default function ProsSection() {
         }
 
         /* Filter Tabs */
+        .figma-pros-typo .filter-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 32px;
+        }
+
         .figma-pros-typo .filter-tab {
           font-family: 'Inter', sans-serif !important;
           font-size: 13.5px !important;
           font-weight: 600 !important;
           letter-spacing: -0.01em;
           color: #261e42;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 18px;
+          border-radius: 999px;
+          border: 1px solid #e6ddff;
+          background: #ffffff;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+          transition: all 0.22s ease;
+        }
+
+        .figma-pros-typo .filter-tab:hover {
+          border-color: #6b46f6;
+          background: #f8f5ff;
         }
 
         .figma-pros-typo .filter-tab.active {
+          background: #6b46f6;
+          border-color: #6b46f6;
           color: #ffffff;
+          box-shadow: 0 8px 20px rgba(107, 70, 246, 0.25);
         }
 
-        /* Pro Card Name */
+        .figma-pros-typo .tab-icon-img {
+          width: 16px;
+          height: 16px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        /* Responsive Pros Grid */
+        .figma-pros-typo .pros-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+          width: 100%;
+        }
+
+        /* Pro Card */
+        .figma-pros-typo .pro-card {
+          background: #ffffff;
+          border: 1px solid #ede6ff;
+          border-radius: 20px;
+          padding: 18px;
+          box-shadow: 0 8px 24px rgba(22, 17, 42, 0.04);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-width: 0;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .figma-pros-typo .pro-top {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          min-width: 0;
+        }
+
+        .figma-pros-typo .pro-img-wrap {
+          position: relative;
+          width: 82px;
+          height: 82px;
+          flex-shrink: 0;
+          border-radius: 16px;
+          overflow: hidden;
+        }
+
+        .figma-pros-typo .pro-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .figma-pros-typo .pro-verified-badge-img {
+          position: absolute;
+          bottom: 4px;
+          right: 4px;
+          width: 22px;
+          height: 22px;
+          object-fit: contain;
+        }
+
+        .figma-pros-typo .pro-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .figma-pros-typo .pro-name-row {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 8px;
+        }
+
         .figma-pros-typo .pro-name-row h4 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 700 !important;
@@ -238,6 +361,24 @@ export default function ProsSection() {
           letter-spacing: -0.02em !important;
           color: #16112a !important;
           margin: 0;
+          word-break: break-word;
+        }
+
+        .figma-pros-typo .pro-heart-btn {
+          background: transparent;
+          border: none;
+          padding: 2px;
+          cursor: pointer;
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .figma-pros-typo .heart-icon-img {
+          width: 18px;
+          height: 18px;
+          object-fit: contain;
         }
 
         /* Role & Rating */
@@ -253,6 +394,7 @@ export default function ProsSection() {
           font-family: 'Inter', sans-serif !important;
           font-size: 12.5px !important;
           color: #16112a;
+          margin: 0 0 6px;
         }
 
         .figma-pros-typo .pro-rating strong {
@@ -270,6 +412,20 @@ export default function ProsSection() {
           font-size: 11.5px !important;
           font-weight: 600 !important;
           letter-spacing: -0.005em;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 4px 9px;
+          border-radius: 999px;
+          margin-bottom: 6px;
+          max-width: 100%;
+        }
+
+        .figma-pros-typo .badge-inline-icon {
+          width: 12px;
+          height: 12px;
+          object-fit: contain;
+          flex-shrink: 0;
         }
 
         /* Location */
@@ -278,14 +434,41 @@ export default function ProsSection() {
           font-size: 12px !important;
           font-weight: 500;
           color: #6b6485 !important;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          margin: 0;
         }
 
-        /* Price Area */
+        .figma-pros-typo .loc-pin-img {
+          width: 13px;
+          height: 13px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        .figma-pros-typo .pro-divider {
+          height: 1px;
+          background: #f0ebff;
+          margin: 14px 0;
+        }
+
+        /* Price & CTA Row */
+        .figma-pros-typo .pro-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
         .figma-pros-typo .price-label {
           font-family: 'Inter', sans-serif !important;
           font-size: 11.5px !important;
           font-weight: 500;
           color: #7c7594 !important;
+          display: block;
+          line-height: 1.1;
         }
 
         .figma-pros-typo .price-value strong {
@@ -303,21 +486,109 @@ export default function ProsSection() {
           color: #6b6485 !important;
         }
 
-        /* View Profile Button */
         .figma-pros-typo .pro-view-btn {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: 13px !important;
           letter-spacing: -0.01em;
+          white-space: nowrap;
+          padding: 10px 16px;
         }
 
+        /* Tablet (<= 1024px): 2 Columns */
+        @media (max-width: 1024px) {
+          .figma-pros-typo .pros-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+          }
+        }
+
+        /* Mobile (<= 640px, down to 320px): 1 Column + Clean Scrollable Tabs */
         @media (max-width: 640px) {
+          .figma-pros-typo .container {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+
+          .figma-pros-typo .section-header {
+            margin-bottom: 24px;
+          }
+
           .figma-pros-typo .section-header h2 {
-            font-size: 28px !important;
+            font-size: 26px !important;
             letter-spacing: -0.025em !important;
           }
+
           .figma-pros-typo .section-subtitle {
-            font-size: 14.5px !important;
+            font-size: 14px !important;
+          }
+
+          /* Hide scrollbar while keeping smooth horizontal swipe */
+          .figma-pros-typo .filter-tabs {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 6px;
+            margin-bottom: 22px;
+            gap: 8px;
+          }
+
+          .figma-pros-typo .filter-tabs::-webkit-scrollbar {
+            display: none;
+          }
+
+          .figma-pros-typo .filter-tab {
+            padding: 8px 14px;
+            font-size: 12.5px !important;
+          }
+
+          .figma-pros-typo .pros-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+
+          .figma-pros-typo .pro-card {
+            padding: 14px;
+            border-radius: 16px;
+          }
+
+          .figma-pros-typo .pro-img-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+          }
+
+          .figma-pros-typo .pro-name-row h4 {
+            font-size: 15px !important;
+          }
+
+          .figma-pros-typo .pro-view-btn {
+            padding: 9px 14px;
+            font-size: 12.5px !important;
+          }
+        }
+
+        /* Extra Small Phones (<= 360px) */
+        @media (max-width: 360px) {
+          .figma-pros-typo .pro-top {
+            gap: 10px;
+          }
+
+          .figma-pros-typo .pro-img-wrap {
+            width: 60px;
+            height: 60px;
+          }
+
+          .figma-pros-typo .pro-bottom {
+            gap: 8px;
+          }
+
+          .figma-pros-typo .pro-view-btn {
+            width: 100%;
+            text-align: center;
           }
         }
       `}</style>
@@ -340,6 +611,7 @@ export default function ProsSection() {
           {tabs.map((tab) => (
             <button
               key={tab.name}
+              type="button"
               className={`filter-tab ${activeTab === tab.name ? 'active' : ''}`}
               onClick={() => setActiveTab(tab.name)}
             >
@@ -349,7 +621,7 @@ export default function ProsSection() {
           ))}
         </div>
 
-        {/* 3x3 Responsive Pros Grid */}
+        {/* Responsive Pros Grid */}
         <div className="pros-grid">
           {filtered.map((pro, idx) => (
             <div key={idx} className="pro-card hover-lift">
@@ -366,7 +638,7 @@ export default function ProsSection() {
                 <div className="pro-info">
                   <div className="pro-name-row">
                     <h4>{pro.name}</h4>
-                    <button className="pro-heart-btn" aria-label="Save pro">
+                    <button type="button" className="pro-heart-btn" aria-label="Save pro">
                       <img src={heartIcon} alt="Save" className="heart-icon-img" />
                     </button>
                   </div>
@@ -397,7 +669,7 @@ export default function ProsSection() {
                     <strong>{pro.price}</strong> <small>AED/h</small>
                   </div>
                 </div>
-                <button className="btn-primary pro-view-btn">
+                <button type="button" className="btn-primary pro-view-btn">
                   View Profile →
                 </button>
               </div>

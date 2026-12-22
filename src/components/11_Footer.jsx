@@ -92,7 +92,6 @@ export default function Footer() {
     const newLang = e.target.value;
     setLang(newLang);
 
-    // Update Google Translate cookie so reload also keeps selected language
     const cookieVal = newLang === 'en' ? '/en/en' : `/en/${newLang}`;
     document.cookie = `googtrans=${cookieVal}; path=/;`;
     document.cookie = `googtrans=${cookieVal}; path=/; domain=${window.location.hostname};`;
@@ -102,7 +101,6 @@ export default function Footer() {
       gtSelect.value = newLang;
       gtSelect.dispatchEvent(new Event('change'));
     } else if (newLang !== 'en') {
-      // Fallback if script just loaded
       window.location.reload();
     }
   };
@@ -135,7 +133,7 @@ export default function Footer() {
           display: none !important;
         }
 
-        /* Original curved purple underline — exact natural arch, width & height like USA reference */
+        /* Original curved purple underline */
         .highlight-underline-wrap {
           position: relative !important;
           display: inline-block !important;
@@ -143,7 +141,6 @@ export default function Footer() {
         }
 
         .accent-underline-img,
-        .gallery-underline-img,
         .app-underline-img {
           position: absolute !important;
           left: -2% !important;
@@ -162,12 +159,9 @@ export default function Footer() {
           opacity: 1 !important;
         }
 
-        /* Arabic Fix: Keep underline curved & cleanly below tall Arabic letters */
         html[lang="ar"] .accent-underline-img,
-        html[lang="ar"] .gallery-underline-img,
         html[lang="ar"] .app-underline-img,
         html.translated-rtl .accent-underline-img,
-        html.translated-rtl .gallery-underline-img,
         html.translated-rtl .app-underline-img {
           bottom: -16px !important;
           width: 100% !important;
@@ -176,13 +170,11 @@ export default function Footer() {
           object-fit: contain !important;
         }
 
-        /* Arabic Fix: Hero Section Heading & Spacing */
         html[lang="ar"] .hero-title,
         html[lang="ar"] h1 {
           line-height: 1.45 !important;
         }
 
-        /* Arabic Fix: Force "Service Areas" (UAE & USA) heading strictly onto 2 lines only */
         html[lang="ar"] h2,
         html.translated-rtl h2 {
           font-size: clamp(20px, 2vw, 26px) !important;
@@ -197,14 +189,12 @@ export default function Footer() {
           margin-top: 2px !important;
         }
 
-        /* Prevent Google Translate font tags from breaking inline layout or spacing */
         font {
           vertical-align: baseline !important;
           background: transparent !important;
           box-shadow: none !important;
         }
 
-        /* Keep icons, avatars, sliders & background waves strictly locked */
         img,
         .ba-split-container,
         .gallery-wave-top,
@@ -215,9 +205,56 @@ export default function Footer() {
 
         .figma-footer-typo {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background: #f5f2ff;
+          width: 100%;
+          overflow-x: hidden;
+          box-sizing: border-box;
+          padding: 56px 0 32px;
         }
 
-        /* Brand Logo */
+        .figma-footer-typo *,
+        .figma-footer-typo *::before,
+        .figma-footer-typo *::after {
+          box-sizing: border-box;
+        }
+
+        .figma-footer-typo .container {
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+
+        /* 4-Column Desktop Footer Grid */
+        .figma-footer-typo .footer-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.25fr);
+          gap: 32px;
+          align-items: start;
+          padding-bottom: 40px;
+          border-bottom: 1px solid #e4dcfa;
+        }
+
+        .figma-footer-typo .footer-brand {
+          min-width: 0;
+        }
+
+        .figma-footer-typo .footer-logo {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+
+        .figma-footer-typo .footer-logo-img {
+          width: 34px;
+          height: 34px;
+          object-fit: contain;
+          border-radius: 10px;
+          display: block;
+        }
+
         .figma-footer-typo .footer-logo span {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 800 !important;
@@ -226,7 +263,6 @@ export default function Footer() {
           color: #16112a !important;
         }
 
-        /* Brand Description */
         .figma-footer-typo .footer-desc {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
@@ -234,9 +270,41 @@ export default function Footer() {
           line-height: 1.6 !important;
           letter-spacing: -0.005em;
           color: #5a5373 !important;
+          margin: 0 0 20px;
+          max-width: 320px;
         }
 
-        /* Store Buttons */
+        /* Store Buttons: ALWAYS Straight Side-by-Side */
+        .figma-footer-typo .footer-store-btns {
+          display: flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
+          align-items: stretch !important;
+          gap: 10px;
+        }
+
+        .figma-footer-typo .footer-store-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          background: #1d1438;
+          color: #ffffff;
+          border: none;
+          border-radius: 12px;
+          padding: 9px 14px;
+          cursor: pointer;
+          text-align: left;
+          flex-shrink: 0;
+          white-space: nowrap;
+          transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .figma-footer-typo .footer-store-btn:hover {
+          transform: translateY(-1px);
+          opacity: 0.94;
+        }
+
         .figma-footer-typo .footer-store-text small {
           font-family: 'Inter', sans-serif !important;
           font-size: 10px !important;
@@ -245,19 +313,30 @@ export default function Footer() {
           letter-spacing: 0.01em;
           color: rgba(255, 255, 255, 0.82);
           display: block;
+          white-space: nowrap;
         }
 
         .figma-footer-typo .footer-store-text strong {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-          font-size: 13.5px !important;
+          font-size: 13px !important;
           font-weight: 700 !important;
           letter-spacing: -0.015em;
           line-height: 1.2;
           color: #ffffff;
           display: block;
+          white-space: nowrap;
         }
 
-        /* Column Headings (Services, Company, Stay in Touch) */
+        /* Columns */
+        .figma-footer-typo .footer-col {
+          min-width: 0;
+        }
+
+        .figma-footer-typo .footer-col-bordered {
+          border-left: 1px solid #e4dcfa;
+          padding-left: 28px;
+        }
+
         .figma-footer-typo .footer-col h4 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 700 !important;
@@ -265,25 +344,35 @@ export default function Footer() {
           line-height: 1.3 !important;
           letter-spacing: -0.02em !important;
           color: #16112a !important;
-          margin-bottom: 16px;
+          margin: 0 0 14px;
         }
 
-        /* Column Links */
+        .figma-footer-typo .footer-col ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
         .figma-footer-typo .footer-col ul li a {
           font-family: 'Inter', sans-serif !important;
           font-weight: 500 !important;
           font-size: 14px !important;
-          line-height: 1.6 !important;
+          line-height: 1.45 !important;
           letter-spacing: -0.005em;
           color: #4f4868 !important;
+          text-decoration: none;
           transition: color 0.2s ease;
+          display: inline-block;
         }
 
         .figma-footer-typo .footer-col ul li a:hover {
           color: #6b46f6 !important;
         }
 
-        /* Newsletter Description & Input */
+        /* Newsletter */
         .figma-footer-typo .newsletter-text {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
@@ -291,13 +380,35 @@ export default function Footer() {
           line-height: 1.55 !important;
           letter-spacing: -0.005em;
           color: #5a5373 !important;
+          margin: 0 0 16px;
+        }
+
+        .figma-footer-typo .newsletter-form {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background: #ffffff;
+          border: 1px solid #e4dcfa;
+          border-radius: 999px;
+          padding: 5px 6px 5px 14px;
+          width: 100%;
+          max-width: 340px;
+        }
+
+        .figma-footer-typo .mail-icon {
+          flex-shrink: 0;
         }
 
         .figma-footer-typo .newsletter-form input {
           font-family: 'Inter', sans-serif !important;
-          font-size: 14px !important;
+          font-size: 13.5px !important;
           font-weight: 500;
           color: #16112a !important;
+          border: none;
+          outline: none;
+          background: transparent;
+          width: 100%;
+          min-width: 0;
         }
 
         .figma-footer-typo .newsletter-form input::placeholder {
@@ -305,12 +416,32 @@ export default function Footer() {
           font-weight: 400;
         }
 
-        /* Social Icons — Remove extra outer white circle */
+        .figma-footer-typo .newsletter-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: none;
+          background: #6b46f6;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .figma-footer-typo .newsletter-btn:hover {
+          background: #5b34f1;
+          transform: translateX(1px);
+        }
+
+        /* Social Icons */
         .figma-footer-typo .social-links {
           display: flex;
           align-items: center;
           gap: 10px;
           margin-top: 18px;
+          flex-wrap: wrap;
         }
 
         .figma-footer-typo .social-icon-btn {
@@ -340,14 +471,43 @@ export default function Footer() {
           border-radius: 50%;
         }
 
-        /* Language Selector & Legal Links */
+        /* Middle Bar: Language & Legal */
+        .figma-footer-typo .footer-middle {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 20px 0;
+          border-bottom: 1px solid #e4dcfa;
+          flex-wrap: wrap;
+        }
+
+        .figma-footer-typo .lang-select {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: #ffffff;
+          border: 1px solid #e4dcfa;
+          border-radius: 999px;
+          padding: 7px 14px;
+        }
+
         .figma-footer-typo .lang-select select {
           font-family: 'Inter', sans-serif !important;
-          font-size: 14px !important;
+          font-size: 13.5px !important;
           font-weight: 600 !important;
           letter-spacing: -0.01em;
           color: #16112a !important;
+          border: none;
+          outline: none;
+          background: transparent;
           cursor: pointer;
+        }
+
+        .figma-footer-typo .legal-links {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
         }
 
         .figma-footer-typo .legal-links a {
@@ -356,6 +516,7 @@ export default function Footer() {
           font-weight: 600 !important;
           letter-spacing: -0.005em;
           color: #4f4868 !important;
+          text-decoration: none;
           transition: color 0.2s ease;
         }
 
@@ -363,19 +524,51 @@ export default function Footer() {
           color: #6b46f6 !important;
         }
 
-        /* Copyright Text */
+        .figma-footer-typo .dot-sep {
+          color: #c5bce0;
+          font-size: 12px;
+        }
+
+        /* Bottom Bar */
+        .figma-footer-typo .footer-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+          padding-top: 20px;
+          flex-wrap: wrap;
+        }
+
         .figma-footer-typo .copyright {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
           font-size: 13px !important;
           line-height: 1.6 !important;
           color: #6b6485 !important;
+          margin: 0;
         }
 
-        /* Credit Badge */
+        .figma-footer-typo .credit-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: #ffffff;
+          border: 1px solid #e4dcfa;
+          border-radius: 14px;
+          padding: 8px 14px;
+        }
+
+        .figma-footer-typo .credit-logo-img {
+          width: 28px;
+          height: 28px;
+          object-fit: contain;
+          border-radius: 6px;
+          display: block;
+        }
+
         .figma-footer-typo .credit-text small {
           font-family: 'Inter', sans-serif !important;
-          font-size: 11px !important;
+          font-size: 10.5px !important;
           font-weight: 500;
           color: #6b6485 !important;
           display: block;
@@ -392,16 +585,151 @@ export default function Footer() {
           line-height: 1.25;
         }
 
+        /* Tablet (641px - 1024px): Brand top, Services & Company side-by-side with center line, Stay in Touch bottom */
+        @media (max-width: 1024px) {
+          .figma-footer-typo .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 28px 0 !important;
+            align-items: stretch !important;
+          }
+
+          .figma-footer-typo .footer-brand {
+            grid-column: 1 / -1 !important;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e4dcfa;
+          }
+
+          .figma-footer-typo .footer-desc {
+            max-width: 520px;
+          }
+
+          .figma-footer-typo .footer-col-services {
+            grid-column: 1 / 2 !important;
+            border-left: none !important;
+            padding-left: 0 !important;
+            padding-right: 24px !important;
+          }
+
+          .figma-footer-typo .footer-col-company {
+            grid-column: 2 / 3 !important;
+            border-left: 1px solid #e4dcfa !important;
+            padding-left: 24px !important;
+            height: 100% !important;
+          }
+
+          .figma-footer-typo .footer-col-touch {
+            grid-column: 1 / -1 !important;
+            border-left: none !important;
+            padding-left: 0 !important;
+            padding-top: 24px;
+            border-top: 1px solid #e4dcfa;
+          }
+
+          .figma-footer-typo .newsletter-form {
+            max-width: 420px;
+          }
+        }
+
+        /* Mobile (<= 640px, down to 320px): Tightened spacing with straight side-by-side store buttons */
         @media (max-width: 640px) {
+          .figma-footer-typo {
+            padding: 36px 0 24px;
+          }
+
+          .figma-footer-typo .container {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+
+          .figma-footer-typo .footer-grid {
+            gap: 24px 0 !important;
+            padding-bottom: 28px;
+          }
+
+          .figma-footer-typo .footer-brand {
+            padding-bottom: 18px;
+          }
+
+          .figma-footer-typo .footer-desc {
+            font-size: 13.5px !important;
+            max-width: 100%;
+            margin-bottom: 16px;
+          }
+
+          .figma-footer-typo .footer-store-btns {
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 8px;
+            width: 100%;
+          }
+
+          .figma-footer-typo .footer-store-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 8px 8px;
+            gap: 6px;
+          }
+
+          .figma-footer-typo .footer-store-btn svg {
+            width: 16px;
+            height: 18px;
+            flex-shrink: 0;
+          }
+
+          .figma-footer-typo .footer-store-text small {
+            font-size: 8.5px !important;
+          }
+
+          .figma-footer-typo .footer-store-text strong {
+            font-size: 11.5px !important;
+          }
+
+          .figma-footer-typo .footer-col-services {
+            padding-right: 12px !important;
+          }
+
+          .figma-footer-typo .footer-col-company {
+            padding-left: 16px !important;
+          }
+
           .figma-footer-typo .footer-col h4 {
             font-size: 15px !important;
+            margin-bottom: 10px;
           }
+
+          .figma-footer-typo .footer-col ul {
+            gap: 7px;
+          }
+
           .figma-footer-typo .footer-col ul li a {
-            font-size: 13.5px !important;
+            font-size: 13px !important;
+            line-height: 1.35 !important;
+            word-break: break-word;
           }
+
+          .figma-footer-typo .footer-col-touch {
+            padding-top: 16px;
+          }
+
+          .figma-footer-typo .newsletter-form {
+            max-width: 100%;
+          }
+
+          .figma-footer-typo .footer-middle {
+            padding: 16px 0;
+          }
+
+          .figma-footer-typo .footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            padding-top: 16px;
+          }
+
           .figma-footer-typo .copyright {
-            font-size: 12.5px !important;
+            font-size: 12px !important;
           }
+
           html[lang="ar"] h2 .highlight-underline-wrap,
           html.translated-rtl h2 .highlight-underline-wrap {
             white-space: normal !important;
@@ -452,7 +780,7 @@ export default function Footer() {
           </div>
 
           {/* Services Column */}
-          <div className="footer-col footer-col-bordered">
+          <div className="footer-col footer-col-bordered footer-col-services">
             <h4>Services</h4>
             <ul>
               {servicesLinks.map((item, idx) => (
@@ -464,7 +792,7 @@ export default function Footer() {
           </div>
 
           {/* Company Column */}
-          <div className="footer-col">
+          <div className="footer-col footer-col-company">
             <h4>Company</h4>
             <ul>
               {companyLinks.map((item, idx) => (
@@ -476,7 +804,7 @@ export default function Footer() {
           </div>
 
           {/* Stay in Touch Column */}
-          <div className="footer-col footer-col-bordered">
+          <div className="footer-col footer-col-bordered footer-col-touch">
             <h4>Stay in Touch</h4>
             <p className="newsletter-text">
               News, updates and handy tips — once a month, no spam.

@@ -86,6 +86,46 @@ export default function TrustPlatform() {
 
         .figma-trust-typo {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          position: relative;
+          overflow: hidden;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .figma-trust-typo *,
+        .figma-trust-typo *::before,
+        .figma-trust-typo *::after {
+          box-sizing: border-box;
+        }
+
+        .figma-trust-typo .trust-container {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+
+        /* Background Waves */
+        .figma-trust-typo .trust-wave {
+          position: absolute;
+          pointer-events: none;
+          z-index: 0;
+          height: auto;
+        }
+
+        .figma-trust-typo .trust-wave-top {
+          top: 0;
+          right: 0;
+          width: clamp(160px, 24vw, 360px);
+        }
+
+        .figma-trust-typo .trust-wave-bottom {
+          bottom: 0;
+          left: 0;
+          width: clamp(160px, 24vw, 360px);
         }
 
         .figma-trust-typo .section-header {
@@ -113,8 +153,8 @@ export default function TrustPlatform() {
         .figma-trust-typo .section-header h2 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 800 !important;
-          font-size: clamp(28px, 3.2vw, 42px) !important;
-          line-height: 1.18 !important;
+          font-size: clamp(26px, 3.2vw, 42px) !important;
+          line-height: 1.2 !important;
           letter-spacing: -0.03em !important;
           color: #16112a !important;
           margin-top: 18px;
@@ -145,12 +185,46 @@ export default function TrustPlatform() {
         .figma-trust-typo .section-subtitle {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
-          font-size: clamp(14.5px, 1.1vw, 16px) !important;
+          font-size: clamp(14px, 1.1vw, 16px) !important;
           line-height: 1.6 !important;
           letter-spacing: -0.005em;
           color: #5a5373 !important;
           max-width: 560px;
           margin: 0 auto;
+        }
+
+        /* 4 Trust Feature Cards Grid */
+        .figma-trust-typo .trust-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+          margin-bottom: 36px;
+        }
+
+        .figma-trust-typo .trust-card {
+          background: #ffffff;
+          border: 1px solid #ede6ff;
+          border-radius: 20px;
+          padding: 24px 20px;
+          text-align: center;
+          box-shadow: 0 8px 24px rgba(22, 17, 42, 0.04);
+          min-width: 0;
+        }
+
+        .figma-trust-typo .trust-img-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto;
+          max-width: 120px;
+        }
+
+        .figma-trust-typo .trust-card-img {
+          width: 100%;
+          max-width: 110px;
+          height: auto;
+          object-fit: contain;
+          display: block;
         }
 
         /* Trust Feature Card Titles */
@@ -176,39 +250,181 @@ export default function TrustPlatform() {
           margin: 0;
         }
 
+        /* Purple Stats Bar: 4 Columns on Desktop */
+        .figma-trust-typo .stats-bar {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+          padding: 32px 28px;
+          border-radius: 24px;
+          background: linear-gradient(135deg, #6b46f6 0%, #5b34f1 100%);
+          color: #ffffff;
+          box-shadow: 0 18px 40px rgba(107, 70, 246, 0.24);
+          width: 100%;
+        }
+
+        .figma-trust-typo .stat-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          min-width: 0;
+          padding: 6px 8px;
+        }
+
+        .figma-trust-typo .stat-icon-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          color: #ffffff;
+        }
+
+        .figma-trust-typo .stat-icon-img {
+          width: 28px;
+          height: 28px;
+          object-fit: contain;
+        }
+
         /* Stats Bar Numbers & Labels */
         .figma-trust-typo .stat-item h3 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 800 !important;
-          font-size: clamp(24px, 2.2vw, 32px) !important;
+          font-size: clamp(22px, 2.2vw, 32px) !important;
           line-height: 1.15 !important;
           letter-spacing: -0.025em !important;
           color: #ffffff !important;
-          margin: 10px 0 4px;
+          margin: 8px 0 4px;
         }
 
         .figma-trust-typo .stat-label {
           font-family: 'Inter', sans-serif !important;
           font-weight: 500;
           font-size: 13.5px !important;
+          line-height: 1.35 !important;
           letter-spacing: -0.005em;
           color: rgba(255, 255, 255, 0.92) !important;
           margin: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 5px;
         }
 
+        .figma-trust-typo .stat-info-dot {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 15px;
+          height: 15px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          font-size: 10px;
+          font-weight: 700;
+          line-height: 1;
+          flex-shrink: 0;
+        }
+
+        /* Tablet (<= 1024px): 2 Columns for Cards & 2x2 Stats Bar */
+        @media (max-width: 1024px) {
+          .figma-trust-typo .trust-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+          }
+
+          .figma-trust-typo .stats-bar {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px 16px;
+            padding: 28px 20px;
+          }
+        }
+
+        /* Mobile (<= 640px, down to 320px): 1 Column Cards + Compact 2x2 Stats Bar */
         @media (max-width: 640px) {
+          .figma-trust-typo .trust-container {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+
+          .figma-trust-typo .trust-wave-top,
+          .figma-trust-typo .trust-wave-bottom {
+            width: 130px;
+          }
+
+          .figma-trust-typo .section-header {
+            margin-bottom: 28px;
+          }
+
           .figma-trust-typo .section-header h2 {
-            font-size: 28px !important;
+            font-size: 26px !important;
             letter-spacing: -0.025em !important;
           }
-          .figma-trust-typo .section-subtitle {
-            font-size: 14.5px !important;
+
+          .figma-trust-typo .services-curve-svg {
+            bottom: -6px;
+            height: 8px;
           }
+
+          .figma-trust-typo .section-subtitle {
+            font-size: 14px !important;
+          }
+
+          .figma-trust-typo .trust-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 26px;
+          }
+
+          .figma-trust-typo .trust-card {
+            padding: 20px 16px;
+            border-radius: 16px;
+          }
+
           .figma-trust-typo .trust-card h4 {
             font-size: 15px !important;
           }
+
+          .figma-trust-typo .trust-card p {
+            font-size: 13px !important;
+          }
+
+          /* Compact 2x2 Stats Bar on Phones */
+          .figma-trust-typo .stats-bar {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 10px;
+            padding: 22px 12px;
+            border-radius: 18px;
+          }
+
+          .figma-trust-typo .stat-item {
+            padding: 4px 2px;
+          }
+
+          .figma-trust-typo .stat-icon-wrap {
+            width: 34px;
+            height: 34px;
+          }
+
+          .figma-trust-typo .stat-icon-img {
+            width: 22px;
+            height: 22px;
+          }
+
+          .figma-trust-typo .stat-icon-wrap svg {
+            width: 22px;
+            height: 22px;
+          }
+
           .figma-trust-typo .stat-item h3 {
-            font-size: 24px !important;
+            font-size: 20px !important;
+            margin: 6px 0 3px;
+          }
+
+          .figma-trust-typo .stat-label {
+            font-size: 11.5px !important;
           }
         }
       `}</style>

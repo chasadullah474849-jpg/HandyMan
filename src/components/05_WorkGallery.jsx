@@ -51,6 +51,10 @@ const worksData = [
     title: 'Marble Crack Repair & Polishing',
     img: marbleCrackImg,
     isBeforeAfter: true,
+    // Crops out the vertical white bar along the left edge
+    baSize: '230% 108%',
+    baLeftPos: '8% center',
+    baRightPos: '94% center',
   },
   {
     tag: 'Exterior',
@@ -219,6 +223,22 @@ export default function WorkGallery() {
           position: relative;
           overflow: hidden;
           background: #faf8ff;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .figma-gallery-typo *,
+        .figma-gallery-typo *::before,
+        .figma-gallery-typo *::after {
+          box-sizing: border-box;
+        }
+
+        .figma-gallery-typo .container {
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding-left: 24px;
+          padding-right: 24px;
         }
 
         /* Corner Decorative Background Waves */
@@ -226,7 +246,7 @@ export default function WorkGallery() {
           position: absolute;
           top: 0;
           left: 0;
-          width: clamp(220px, 28vw, 420px);
+          width: clamp(180px, 28vw, 420px);
           height: auto;
           pointer-events: none;
           z-index: 0;
@@ -236,7 +256,7 @@ export default function WorkGallery() {
           position: absolute;
           bottom: 0;
           right: 0;
-          width: clamp(220px, 28vw, 420px);
+          width: clamp(180px, 28vw, 420px);
           height: auto;
           pointer-events: none;
           z-index: 0;
@@ -269,41 +289,54 @@ export default function WorkGallery() {
           border-radius: 999px;
         }
 
+        .figma-gallery-typo .gallery-badge-img {
+          width: 15px;
+          height: 15px;
+          object-fit: contain;
+        }
+
         /* Main Section Heading */
         .figma-gallery-typo .section-header h2 {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 800 !important;
-          font-size: clamp(28px, 3.2vw, 42px) !important;
-          line-height: 1.18 !important;
+          font-size: clamp(26px, 3.2vw, 42px) !important;
+          line-height: 1.2 !important;
           letter-spacing: -0.03em !important;
           color: #16112a !important;
           margin-top: 16px;
-          margin-bottom: 12px;
+          margin-bottom: 14px;
         }
 
         .figma-gallery-typo .highlight-purple {
           color: #6b46f6 !important;
         }
 
+        /* Exact-fit curved underline for "Real Professionals" */
         .figma-gallery-typo .highlight-underline-wrap {
-          position: relative;
-          display: inline-block;
+          position: relative !important;
+          display: inline-block !important;
+          z-index: 1 !important;
         }
 
         .figma-gallery-typo .gallery-underline-img {
-          position: absolute;
-          left: 0;
-          bottom: -8px;
-          width: 100%;
-          height: auto;
-          pointer-events: none;
+          position: absolute !important;
+          left: 0 !important;
+          right: 0 !important;
+          bottom: -6px !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          object-fit: contain !important;
+          margin: 0 auto !important;
+          pointer-events: none !important;
+          z-index: -1 !important;
         }
 
         /* Subtitle */
         .figma-gallery-typo .section-subtitle {
           font-family: 'Inter', sans-serif !important;
           font-weight: 400;
-          font-size: clamp(14.5px, 1.1vw, 16px) !important;
+          font-size: clamp(14px, 1.1vw, 16px) !important;
           line-height: 1.6 !important;
           letter-spacing: -0.005em;
           color: #5a5373 !important;
@@ -312,16 +345,91 @@ export default function WorkGallery() {
         }
 
         /* Filter Tabs */
+        .figma-gallery-typo .filter-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 32px;
+        }
+
         .figma-gallery-typo .filter-tab {
           font-family: 'Inter', sans-serif !important;
           font-size: 13.5px !important;
           font-weight: 600 !important;
           letter-spacing: -0.01em;
           color: #261e42;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 18px;
+          border-radius: 999px;
+          border: 1px solid #e6ddff;
+          background: #ffffff;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+          transition: all 0.22s ease;
+        }
+
+        .figma-gallery-typo .filter-tab:hover {
+          border-color: #6b46f6;
+          background: #f8f5ff;
         }
 
         .figma-gallery-typo .filter-tab.active {
+          background: #6b46f6;
+          border-color: #6b46f6;
           color: #ffffff;
+          box-shadow: 0 8px 20px rgba(107, 70, 246, 0.25);
+        }
+
+        .figma-gallery-typo .tab-icon-img {
+          width: 16px;
+          height: 16px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        /* Responsive Gallery Grid: 4 Columns on Desktop */
+        .figma-gallery-typo .gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+          width: 100%;
+        }
+
+        /* Gallery Card */
+        .figma-gallery-typo .gallery-card {
+          background: #ffffff;
+          border: 1px solid #ede6ff;
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 8px 24px rgba(22, 17, 42, 0.04);
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .figma-gallery-typo .gallery-img-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          overflow: hidden;
+          background: #f2eefc;
+        }
+
+        .figma-gallery-typo .gallery-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .figma-gallery-typo .gallery-card-body {
+          padding: 14px 16px;
         }
 
         /* Card Title */
@@ -333,24 +441,55 @@ export default function WorkGallery() {
           letter-spacing: -0.015em !important;
           color: #16112a !important;
           margin: 0;
+          word-break: break-word;
         }
 
         /* Card Tags & Count */
         .figma-gallery-typo .gallery-tag,
         .figma-gallery-typo .gallery-count {
+          position: absolute;
+          top: 10px;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 5px 10px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.94);
+          color: #1d1636;
           font-family: 'Inter', sans-serif !important;
           font-size: 12px !important;
           font-weight: 600 !important;
           letter-spacing: -0.01em;
+          box-shadow: 0 4px 12px rgba(22, 17, 42, 0.12);
           z-index: 6;
         }
 
+        .figma-gallery-typo .gallery-tag {
+          left: 10px;
+        }
+
+        .figma-gallery-typo .gallery-count {
+          right: 10px;
+        }
+
+        .figma-gallery-typo .gallery-tag-icon {
+          width: 13px;
+          height: 13px;
+          object-fit: contain;
+        }
+
         /* View More Button */
+        .figma-gallery-typo .center-btn {
+          text-align: center;
+          margin-top: 34px;
+        }
+
         .figma-gallery-typo .gallery-more-btn {
           font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: 14.5px !important;
           letter-spacing: -0.01em;
+          padding: 13px 28px;
         }
 
         /* Before / After Slider Core Layout */
@@ -412,20 +551,98 @@ export default function WorkGallery() {
           z-index: 5;
         }
 
+        /* Small Desktop / Tablet Landscape (<= 1100px): 3 Columns */
+        @media (max-width: 1100px) {
+          .figma-gallery-typo .gallery-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+          }
+        }
+
+        /* Tablet Portrait (<= 820px): 2 Columns */
+        @media (max-width: 820px) {
+          .figma-gallery-typo .gallery-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+          }
+        }
+
+        /* Mobile (<= 640px, down to 320px): 1 Column + Clean Scrollable Tabs */
         @media (max-width: 640px) {
+          .figma-gallery-typo .container {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+
+          .figma-gallery-typo .section-header {
+            margin-bottom: 24px;
+          }
+
           .figma-gallery-typo .section-header h2 {
-            font-size: 28px !important;
+            font-size: 26px !important;
             letter-spacing: -0.025em !important;
           }
+
           .figma-gallery-typo .section-subtitle {
-            font-size: 14.5px !important;
+            font-size: 14px !important;
           }
+
+          .figma-gallery-typo .gallery-underline-img {
+            left: 2% !important;
+            bottom: -4px !important;
+            width: 96% !important;
+            max-width: 96% !important;
+            height: auto !important;
+            object-fit: contain !important;
+          }
+
+          /* Hide scrollbar while keeping smooth horizontal swipe */
+          .figma-gallery-typo .filter-tabs {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 6px;
+            margin-bottom: 22px;
+            gap: 8px;
+          }
+
+          .figma-gallery-typo .filter-tabs::-webkit-scrollbar {
+            display: none;
+          }
+
+          .figma-gallery-typo .filter-tab {
+            padding: 8px 14px;
+            font-size: 12.5px !important;
+          }
+
+          .figma-gallery-typo .gallery-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+
+          .figma-gallery-typo .gallery-card-body {
+            padding: 12px 14px;
+          }
+
           .figma-gallery-typo .gallery-card-body h4 {
             font-size: 14px !important;
           }
+
           .figma-gallery-typo .gallery-wave-top,
           .figma-gallery-typo .gallery-wave-bottom {
-            width: 180px;
+            width: 140px;
+          }
+
+          .figma-gallery-typo .center-btn {
+            margin-top: 26px;
+          }
+
+          .figma-gallery-typo .gallery-more-btn {
+            width: 100%;
+            max-width: 280px;
           }
         }
       `}</style>
@@ -460,6 +677,7 @@ export default function WorkGallery() {
           {tabs.map((tab) => (
             <button
               key={tab.name}
+              type="button"
               className={`filter-tab ${activeTab === tab.name ? 'active' : ''}`}
               onClick={() => setActiveTab(tab.name)}
             >
@@ -469,7 +687,7 @@ export default function WorkGallery() {
           ))}
         </div>
 
-        {/* 4x2 Responsive Gallery Grid */}
+        {/* Responsive Gallery Grid */}
         <div className="gallery-grid">
           {filteredWorks.map((work, idx) => (
             <DraggableSliderCard key={idx} work={work} />
@@ -478,7 +696,7 @@ export default function WorkGallery() {
 
         {/* Bottom CTA Button */}
         <div className="center-btn">
-          <button className="btn-primary gallery-more-btn">
+          <button type="button" className="btn-primary gallery-more-btn">
             View More Work →
           </button>
         </div>
